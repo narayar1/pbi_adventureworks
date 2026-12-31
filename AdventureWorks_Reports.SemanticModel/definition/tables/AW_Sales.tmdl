@@ -1,0 +1,218 @@
+table AW_Sales
+	lineageTag: 1065be27-8891-42c1-9619-211f56af62bb
+
+	measure 'Quantity Sold' = SUM(AW_Sales[OrderQuantity])
+		formatString: 0
+		lineageTag: 78246cb4-b1e6-4925-82ec-0ca9c72b2f79
+
+	measure 'Total Orders' = DISTINCTCOUNT(AW_Sales[OrderNumber])
+		formatString: #,0
+		lineageTag: e3bb2cd2-4340-4111-a551-a54f14304d17
+
+	measure 'Bulk Orders' = CALCULATE([Total Orders],AW_Sales[OrderQuantity] >1)
+		formatString: 0
+		lineageTag: 2af4ca61-8f03-44d3-b412-f9b25f0da144
+
+	measure 'Weekend Orders' = CALCULATE([Total Orders],AW_Calendar_Lookup[Weekend] = "Weekend")
+		formatString: 0
+		lineageTag: df36f5ec-63b3-4e20-a867-840dd63f7b9b
+
+	measure 'All Orders' = CALCULATE([Total Orders],ALL(AW_Sales))
+		formatString: 0
+		lineageTag: a31b2574-b361-4475-8e74-5048151968a1
+
+	measure '% Of All Orders' = [Total Orders] / [All Orders]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c4b77a38-e90f-413b-96a7-c05e8860e801
+
+	measure 'High Ticket Orders' = CALCULATE([Total Orders] , FILTER(AW_Product_Lookup , AW_Product_Lookup[ProductPrice] > [Overall Avg Price]))
+		formatString: 0
+		lineageTag: 35c12c61-1175-437b-bdb6-d433a92ebea0
+
+	measure TotalRevenue = sumx(AW_Sales, AW_Sales[OrderQuantity] * RELATED(AW_Product_Lookup[ProductPrice]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 3c975fd3-9cc0-4747-a15e-56c8b87b74a7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YTD Revenue' = CALCULATE([TotalRevenue],DATESYTD(AW_Calendar_Lookup[Date]))
+		lineageTag: 69fec6c8-ab0a-4907-bf98-948902455565
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prev Month Revenue' = CALCULATE([TotalRevenue] , DATEADD(AW_Calendar_Lookup[Date] , -1,MONTH))
+		lineageTag: da738ddd-4648-46b7-b6b5-4448685d9c52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Target' = [Prev Month Revenue] * 1.1
+		lineageTag: f59c1b91-2216-4971-890b-4e37d236a00c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '10 Day Rolling Revenue' = CALCULATE([TotalRevenue], DATESINPERIOD(AW_Calendar_Lookup[Date] ,MAX(AW_Calendar_Lookup[Date]) ,-10, DAY))
+		lineageTag: 8bf01165-7675-46d7-8090-190365bdbfbe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prev Month Order' = CALCULATE([Total Orders] , DATEADD(AW_Calendar_Lookup[Date] , -1,MONTH))
+		formatString: 0
+		lineageTag: 09fffd46-6d8d-4f78-a703-5a79ee281f2a
+
+	measure 'Order Target' = [Prev Month Order] * 1.1
+		lineageTag: f075682c-4724-460c-a3f3-139fdbf22077
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Adjusted Revenue' = sumx(AW_Sales, AW_Sales[OrderQuantity] * [Adjusted Price])
+		lineageTag: 0c40a651-8a3a-4c67-83af-e6d8107d4946
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Profit' = [TotalRevenue] - [Total Cost]
+		lineageTag: 4f949c30-f884-4e43-943b-dd44f687c8d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Cost' = sumx(AW_Sales, AW_Sales[OrderQuantity] * RELATED(AW_Product_Lookup[ProductCost]))
+		lineageTag: 6081032d-fb66-4521-9053-3523026769f6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Adjusted Profit' = [Adjusted Revenue] - [Total Cost]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f328fe3e-82eb-4452-b7a9-3070492990cd
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Source.Name'
+		dataType: string
+		lineageTag: 8f26308a-0a36-4d5b-be65-a2997af09a48
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column OrderDate
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: c702946e-58f5-4ffc-913d-611ab0b66650
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column StockDate
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: ea03f3a4-e999-4e1e-a3de-f1874a5a6c0e
+		summarizeBy: none
+		sourceColumn: StockDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column OrderNumber
+		dataType: string
+		lineageTag: 17bc59d9-4593-4bf0-ad3e-60a06294eaf7
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 714c6d5c-f3ae-4a8c-9d45-641606ec67ad
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f92f40d3-ca47-4ea1-8429-d308cfb74d05
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c5215cb6-2909-48a3-85bb-c19f8313a0c3
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderLineItem
+		dataType: int64
+		formatString: 0
+		lineageTag: bc91b90e-50ef-4561-a9a7-d46b2a11925c
+		summarizeBy: sum
+		sourceColumn: OrderLineItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: f4f2b3e3-8a64-4490-8e3d-9604c2386e1b
+		summarizeBy: sum
+		sourceColumn: OrderQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityType = IF(AW_Sales[OrderQuantity] > 1 , "Multiple Items", "Single Item")
+		lineageTag: 2317f571-d802-4eb5-b889-894f579fd9a6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column TotalQuantity = SUM(AW_Sales[OrderQuantity])
+		formatString: 0
+		lineageTag: cb1c7828-1a68-417e-93b4-ec86626e5483
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retail Price' = RELATED(AW_Product_Lookup[ProductPrice] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9ceb2a98-a54c-4faa-9550-88fa794b351c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition AW_Sales-75d0d28d-8377-476c-921b-7d2185a3eb5d = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("F:\PowerBI\Data\AW_Sales"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File", Table.ColumnNames(#"Transform File"(#"Sample File"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"OrderDate", type date}, {"StockDate", type date}, {"OrderNumber", type text}, {"ProductKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"TerritoryKey", Int64.Type}, {"OrderLineItem", Int64.Type}, {"OrderQuantity", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,73 @@
+table AW_Territories_Lookup
+	lineageTag: 5547f28e-ddd0-45d2-b663-25b1a425e03d
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 41799841-e58e-4b40-86aa-4577a36ab43d
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 4f854fb3-fe7b-4d78-ab61-560db89ea442
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Country
+		dataType: string
+		lineageTag: a49331df-b1f1-4876-83b4-43be0632efd5
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Continent
+		dataType: string
+		lineageTag: 2ebf9a80-c549-454b-b628-f692500bb04e
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	hierarchy 'Territory Hierarchy'
+		lineageTag: 2947a987-7d73-4953-af8f-115b4be5c1d9
+
+		level Continent
+			lineageTag: 22bde7bd-3fe0-4ea3-a0d7-9f16cb525a34
+			column: Continent
+
+		level Country
+			lineageTag: 844d3bab-3ae5-4728-9195-d4bd1bb9228b
+			column: Country
+
+		level Region
+			lineageTag: 9e820043-a3b1-4be0-a4e8-2ed3631ee261
+			column: Region
+
+	partition AW_Territories_Lookup-d73cb513-8755-4bc8-8412-febf3ed1abf2 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("F:\PowerBI\Data\AdventureWorks_Territories.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Continent", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

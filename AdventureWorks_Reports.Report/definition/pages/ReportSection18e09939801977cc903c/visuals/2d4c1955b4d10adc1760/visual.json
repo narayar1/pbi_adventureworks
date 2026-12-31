@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "2d4c1955b4d10adc1760",
+  "position": {
+    "x": 1072.0321931589538,
+    "y": 76.780684104627767,
+    "z": 7000,
+    "height": 117.34406438631791,
+    "width": 183.98390342052315
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Price Adjustment %"
+                    }
+                  },
+                  "Property": "Price Adjustment %"
+                }
+              },
+              "queryRef": "Price Adjustment %.Price Adjustment %",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {}
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

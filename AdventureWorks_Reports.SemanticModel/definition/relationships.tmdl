@@ -1,0 +1,66 @@
+relationship a8e76689-f050-4c93-9a12-83227d320900
+	joinOnDateBehavior: datePartOnly
+	fromColumn: AW_Customer_Lookup.BirthDate
+	toColumn: LocalDateTable_538a2c58-8aca-40a8-b31e-a327cef753bc.Date
+
+relationship ef014276-cd47-4000-8d64-1cf499e15d05
+	joinOnDateBehavior: datePartOnly
+	fromColumn: AW_Calendar_Lookup.Date
+	toColumn: LocalDateTable_17640b76-9262-4c9a-8b46-f4dd40c81d4a.Date
+
+relationship 61b9ed3f-d029-4303-beea-886566fd942f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: AW_Calendar_Lookup.'Start of Month'
+	toColumn: LocalDateTable_b7a41ecd-d9b9-4e29-a678-7d8088b1ab1d.Date
+
+relationship df48f585-88e9-4888-8fff-eb5423800c9a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: AW_Calendar_Lookup.'Start of Year'
+	toColumn: LocalDateTable_66238546-5c07-4f9d-bfbf-ec6aecc1130d.Date
+
+relationship 61af0680-d8e0-4452-9e94-c4640ea9fbdb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: AW_Calendar_Lookup.'Start of Week'
+	toColumn: LocalDateTable_b7a11c8c-5f42-492b-aedc-895354a2d5b7.Date
+
+relationship 2d722b52-46a0-4724-8017-8182e3db27af
+	fromColumn: AW_Sales.CustomerKey
+	toColumn: AW_Customer_Lookup.CustomerKey
+
+relationship 6747e48a-91bd-49ed-aebe-68e1e0ac0b9c
+	fromColumn: AW_Sales.OrderDate
+	toColumn: AW_Calendar_Lookup.Date
+
+relationship f0ddd537-eb29-4d6d-a2d9-055a971fcbaf
+	fromColumn: AW_Sales.TerritoryKey
+	toColumn: AW_Territories_Lookup.SalesTerritoryKey
+
+relationship 10f9fb86-0048-49b2-9e19-b69cc6e556dc
+	fromColumn: AW_Sales.ProductKey
+	toColumn: AW_Product_Lookup.ProductKey
+
+relationship 3aa6c4c0-ec8e-442c-a852-5b558aba1370
+	fromColumn: AW_Product_Lookup.ProductSubcategoryKey
+	toColumn: AW_Product_Subcategory.ProductSubcategoryKey
+
+relationship ca855229-b441-4510-bacd-435a9ded94de
+	fromColumn: AW_Product_Subcategory.ProductCategoryKey
+	toColumn: AW_Product_Category.ProductCategoryKey
+
+relationship 03269c25-b5a3-40ce-84a4-695d0d0169e1
+	isActive: false
+	fromColumn: AW_Sales.StockDate
+	toColumn: AW_Calendar_Lookup.Date
+
+relationship 0fa010c2-be3d-441b-9a27-cd4a8372acde
+	fromColumn: AW_Returns.TerritoryKey
+	toColumn: AW_Territories_Lookup.SalesTerritoryKey
+
+relationship fc91caac-2ef1-4638-8f8d-b58dc9d9ba65
+	fromColumn: AW_Returns.ReturnDate
+	toColumn: AW_Calendar_Lookup.Date
+
+relationship 1efcb6db-d624-4400-98dc-b5c67b58142b
+	fromColumn: AW_Returns.ProductKey
+	toColumn: AW_Product_Lookup.ProductKey
+

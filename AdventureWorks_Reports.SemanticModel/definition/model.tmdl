@@ -1,0 +1,40 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform File from AW_Sales'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from AW_Sales\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["AW_Product_Lookup","AW_Customer_Lookup","AW_Calendar_Lookup","AW_Sales","Sample File","Parameter1","Transform Sample File","Transform File","AW_Territories_Lookup","AW_Product_Category","AW_Product_Subcategory","AW_Returns"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table AW_Product_Lookup
+ref table DateTableTemplate_94bee4f7-2ec0-4055-9018-d4e8260cee81
+ref table AW_Customer_Lookup
+ref table LocalDateTable_538a2c58-8aca-40a8-b31e-a327cef753bc
+ref table AW_Calendar_Lookup
+ref table LocalDateTable_17640b76-9262-4c9a-8b46-f4dd40c81d4a
+ref table LocalDateTable_b7a41ecd-d9b9-4e29-a678-7d8088b1ab1d
+ref table LocalDateTable_66238546-5c07-4f9d-bfbf-ec6aecc1130d
+ref table AW_Sales
+ref table LocalDateTable_b7a11c8c-5f42-492b-aedc-895354a2d5b7
+ref table AW_Territories_Lookup
+ref table AW_Product_Category
+ref table AW_Product_Subcategory
+ref table AW_Returns
+ref table 'Price Adjustment %'
+
+ref cultureInfo en-IN
+

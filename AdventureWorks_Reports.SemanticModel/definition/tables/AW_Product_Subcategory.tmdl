@@ -1,0 +1,46 @@
+table AW_Product_Subcategory
+	excludeFromModelRefresh
+	lineageTag: 70f65da6-99b4-4804-9c9e-075c990db6ce
+
+	column ProductSubcategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a812ac5-fd58-4594-880f-7cd2862af1bc
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubcategoryName
+		dataType: string
+		lineageTag: 3cab83b3-7d59-47d9-bf29-579bc11439c4
+		summarizeBy: none
+		sourceColumn: SubcategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: fa77b03e-01d3-464b-a015-6503ec87c89d
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AW_Product_Subcategory-523b8658-f111-4490-b3fc-970f03f874a4 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("F:\PowerBI\Data\AdventureWorks_Product_Subcategories.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductSubcategoryKey", Int64.Type}, {"SubcategoryName", type text}, {"ProductCategoryKey", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

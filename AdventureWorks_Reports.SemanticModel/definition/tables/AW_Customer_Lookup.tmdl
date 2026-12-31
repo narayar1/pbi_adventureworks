@@ -1,0 +1,250 @@
+table AW_Customer_Lookup
+	lineageTag: 7b72fd1d-f8c5-4886-8cb4-7035ea0fd306
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b65197a-400c-4023-abe6-f0ce89e86989
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prefix
+		dataType: string
+		lineageTag: 9fb351bf-d0f3-4db8-b488-f5ee5e1852b9
+		summarizeBy: none
+		sourceColumn: Prefix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column FirstName
+		dataType: string
+		lineageTag: 1aa96551-1514-4c2a-b6b7-fb89c3e87ad7
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column LastName
+		dataType: string
+		lineageTag: b1601301-4cc9-4f37-9831-1aaab439e8b8
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column BirthDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f9a9b252-4623-4e54-bc57-6f5f1ba5d7ea
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		variation Variation
+			isDefault
+			relationship: a8e76689-f050-4c93-9a12-83227d320900
+			defaultHierarchy: LocalDateTable_538a2c58-8aca-40a8-b31e-a327cef753bc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 58444497-d1f7-460f-8dbf-4974c88d9678
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Gender
+		dataType: string
+		lineageTag: e5a269dc-bf38-48b4-8cec-91d156a0d927
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column EmailAddress
+		dataType: string
+		lineageTag: 6b2741ae-2482-4375-8934-700380c7679a
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column AnnualIncome
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: 3b682531-0ab4-4ed9-be92-417b9ff2db99
+		summarizeBy: sum
+		sourceColumn: AnnualIncome
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column TotalChildren
+		dataType: int64
+		formatString: 0
+		lineageTag: 66aa6283-91f2-4fd9-9bdf-74db95e0e363
+		summarizeBy: sum
+		sourceColumn: TotalChildren
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLevel
+		dataType: string
+		lineageTag: 9fd88e44-b081-46b5-8f6c-47ee444a58df
+		summarizeBy: none
+		sourceColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Occupation
+		dataType: string
+		lineageTag: 584220f0-4594-49eb-bf43-883ec5d81222
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column HomeOwner
+		dataType: string
+		lineageTag: e9bc8bba-75df-4d8b-b82f-e3d2b5a2b7e5
+		summarizeBy: none
+		sourceColumn: HomeOwner
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column FullName
+		dataType: string
+		lineageTag: 93756a3b-98d5-4c91-8142-eec8fa14f065
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column UserName
+		dataType: string
+		lineageTag: 83f2652a-9232-4e9c-9c46-b3b567cc2471
+		summarizeBy: none
+		sourceColumn: UserName
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Domain
+		dataType: string
+		lineageTag: 1b8ee3fe-7481-429e-abdf-1004e06205a3
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column BirtYear_CC = YEAR(AW_Customer_Lookup[BirthDate])
+		formatString: 0
+		lineageTag: f3a93a47-2753-45f8-8bc3-bb8bd607f3db
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Age' = DATEDIFF(AW_Customer_Lookup[BirthDate],TODAY(),YEAR)
+		formatString: 0
+		lineageTag: 22ecc10e-d09f-44a3-b38f-fe27876284b9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parent = IF(AW_Customer_Lookup[TotalChildren]> 0,"Yes","No")
+		lineageTag: ab53d435-9e00-4a8f-bc64-28835468f60b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column FullName_CC = AW_Customer_Lookup[Prefix] &  " " & AW_Customer_Lookup[FirstName] & " " & AW_Customer_Lookup[LastName]
+		lineageTag: d460ad3a-8392-48e5-8332-acc7ce5ea7c1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Birth Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 33abec3a-7068-4b19-b4d5-615fdf89c948
+		summarizeBy: sum
+		sourceColumn: Birth Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Income Level'
+		dataType: string
+		lineageTag: eacac129-72b4-4a2c-9a10-3511cf644a86
+		summarizeBy: none
+		sourceColumn: Income Level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Custome Priority' = IF(AW_Customer_Lookup[Current Age] < 50 && AW_Customer_Lookup[AnnualIncome] > 100000, "Priority","False")
+		lineageTag: 898ffc6e-8180-487b-a8b4-2a81ef566940
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition AW_Customer_Lookup-e41d4556-bac2-4ac1-81a7-971042239fcc = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("F:\PowerBI\Data\AdventureWorks_Customers.csv"),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerKey", Int64.Type}, {"Prefix", type text}, {"FirstName", type text}, {"LastName", type text}, {"BirthDate", type date}, {"MaritalStatus", type text}, {"Gender", type text}, {"EmailAddress", type text}, {"AnnualIncome", Currency.Type}, {"TotalChildren", Int64.Type}, {"EducationLevel", type text}, {"Occupation", type text}, {"HomeOwner", type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Changed Type",{{"Prefix", Text.Proper, type text}, {"FirstName", Text.Proper, type text}, {"LastName", Text.Proper, type text}}),
+				    #"Inserted Full name" = Table.AddColumn(#"Capitalized Each Word", "FullName", each Text.Combine({[Prefix], [FirstName], [LastName]}, " "), type text),
+				    #"Username from mail" = Table.AddColumn(#"Inserted Full name", "Text Before Delimiter", each Text.BeforeDelimiter([EmailAddress], "@"), type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"Username from mail",{{"Text Before Delimiter", "UserName"}}),
+				    #"Inserted Text Between Delimiters" = Table.AddColumn(#"Renamed Columns", "Text Between Delimiters", each Text.BetweenDelimiters([EmailAddress], "@", ".com"), type text),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Inserted Text Between Delimiters",{{"Text Between Delimiters", "Domain"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns1","-"," ",Replacer.ReplaceText,{"Domain"}),
+				    #"Capitalized Each Word1" = Table.TransformColumns(#"Replaced Value",{{"Domain", Text.Proper, type text}}),
+				    #"Inserted Year" = Table.AddColumn(#"Capitalized Each Word1", "Year", each Date.Year([BirthDate]), Int64.Type),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Inserted Year",{{"Year", "Birth Year"}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns2", "Income Level", each if [AnnualIncome] >= 150000 then "Very High" else if [AnnualIncome] >= 100000 then "High" else if [AnnualIncome] >= 50000 then "Average" else "Low")
+				in
+				    #"Added Conditional Column"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

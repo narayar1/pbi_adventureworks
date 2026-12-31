@@ -1,0 +1,158 @@
+table AW_Calendar_Lookup
+	lineageTag: 9bdaea54-9a6b-4551-ab05-56ff01f532c3
+
+	column Date
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 3bf56a94-bfdc-4f3b-9674-ee9e7c478ba1
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: ef014276-cd47-4000-8d64-1cf499e15d05
+			defaultHierarchy: LocalDateTable_17640b76-9262-4c9a-8b46-f4dd40c81d4a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 96ff9932-8ba1-4c3c-9bcc-f56d968823be
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Start of Week'
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: bc49827a-1688-4c03-b330-16cad75b42d9
+		summarizeBy: none
+		sourceColumn: Start of Week
+
+		variation Variation
+			isDefault
+			relationship: 61af0680-d8e0-4452-9e94-c4640ea9fbdb
+			defaultHierarchy: LocalDateTable_b7a11c8c-5f42-492b-aedc-895354a2d5b7.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Start of Month'
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 7e70217b-0dca-422f-8636-bd8db6f7423e
+		summarizeBy: none
+		sourceColumn: Start of Month
+
+		variation Variation
+			isDefault
+			relationship: 61b9ed3f-d029-4303-beea-886566fd942f
+			defaultHierarchy: LocalDateTable_b7a41ecd-d9b9-4e29-a678-7d8088b1ab1d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 6e6a5c0a-0f65-40e5-8a02-08a8ded69781
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Start of Year'
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 6f00c7b2-ef30-476e-958b-72b6e131111e
+		summarizeBy: none
+		sourceColumn: Start of Year
+
+		variation Variation
+			isDefault
+			relationship: df48f585-88e9-4888-8fff-eb5423800c9a
+			defaultHierarchy: LocalDateTable_66238546-5c07-4f9d-bfbf-ec6aecc1130d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: f75b3825-712a-404d-b415-988b3d24dd0e
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Of Week' = WEEKDAY(AW_Calendar_Lookup[Date],2)
+		formatString: 0
+		lineageTag: c8b3eaea-c041-4f8e-ab32-d1af7a8e1671
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekend = IF(OR(AW_Calendar_Lookup[Day Of Week] = 6,AW_Calendar_Lookup[Day Of Week] = 7),"Weekend","Weekday")
+		lineageTag: 3707342c-5190-40c9-b8ff-810eafbddae0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Short Month' = UPPER(LEFT(AW_Calendar_Lookup[Month Name], 3))
+		lineageTag: 56190a82-6d3f-415c-adb1-1932b374fc96
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Short Day' = UPPER( LEFT(AW_Calendar_Lookup[Day Name] , 3))
+		lineageTag: 673979e2-c3cc-43fc-9758-3acf233776e7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition AW_Calendar_Lookup-1e6c3130-2bae-429d-8f45-af5c52f828e0 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("F:\PowerBI\Data\AdventureWorks_Calendar.csv"),[Delimiter=",", Columns=1, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}}),
+				    #"Inserted Day Name" = Table.AddColumn(#"Changed Type", "Day Name", each Date.DayOfWeekName([Date]), type text),
+				    #"Inserted Start of Week" = Table.AddColumn(#"Inserted Day Name", "Start of Week", each Date.StartOfWeek([Date],Day.Monday)),
+				    #"Inserted Start of Month" = Table.AddColumn(#"Inserted Start of Week", "Start of Month", each Date.StartOfMonth([Date]), type date),
+				    #"Inserted Month Name" = Table.AddColumn(#"Inserted Start of Month", "Month Name", each Date.MonthName([Date]), type text),
+				    #"Inserted Start of Year" = Table.AddColumn(#"Inserted Month Name", "Start of Year", each Date.StartOfYear([Date]), type date),
+				    #"Inserted Year" = Table.AddColumn(#"Inserted Start of Year", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Inserted Year",{{"Date", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

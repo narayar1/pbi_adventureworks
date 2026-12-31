@@ -1,0 +1,84 @@
+table AW_Returns
+	lineageTag: 31101865-b4a6-476a-b56b-c58f5b9aae5b
+
+	measure 'Quantity Returned' = SUM(AW_Returns[ReturnQuantity])
+		formatString: 0
+		lineageTag: d7fc9a7d-557e-4ce4-bad2-8db328b5628c
+
+	measure 'Return Rate' = [Quantity Returned]/ [Quantity Sold]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1fb88f1e-2918-417b-adae-5cc8a24f4b07
+
+	measure 'Total Returns' = COUNTROWS(AW_Returns)
+		formatString: 0
+		lineageTag: 987829ff-1318-46c6-8105-7804539b13c6
+
+	measure 'All Returns' = CALCULATE([Total Returns] , ALL(AW_Returns))
+		formatString: 0
+		lineageTag: c2d0ef5e-ae6d-460b-9e7d-4cbe9c7cca97
+
+	measure '% Of All Returns' = [Total Returns] / [All Returns]
+		lineageTag: cbfb55f9-a26b-43e2-b835-fb949e4ae119
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bike Returns' = CALCULATE([Total Returns] ,AW_Product_Category[CategoryName] = "Bikes")
+		formatString: 0
+		lineageTag: 7a4115b9-7094-4f5e-b86c-222fb548bf55
+
+	measure 'Prev Month Returns' = CALCULATE([Total Returns] , DATEADD(AW_Calendar_Lookup[Date],-1,MONTH))
+		formatString: 0
+		lineageTag: 85e3a71e-3bb2-4fc0-beba-7c0887a4512c
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a6390978-31c2-4da0-aee8-e1d3d5f12b71
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 13021c01-fe7c-45cb-9af9-8df972910ce0
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f782ee82-37a3-45a9-956c-14c2bf99fdbd
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: bb380f19-7000-4bb3-b18e-5d681e3055c3
+		summarizeBy: sum
+		sourceColumn: ReturnQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AW_Returns-e4a72d67-7965-44f1-a4c5-1fba869f6ae3 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("F:\PowerBI\Data\AdventureWorks_Returns.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ReturnDate", type date}, {"TerritoryKey", Int64.Type}, {"ProductKey", Int64.Type}, {"ReturnQuantity", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AdventureWorks_Reports"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8551f981-e943-4ce5-8ede-f1a94aa7fa64"
+  }
+}
