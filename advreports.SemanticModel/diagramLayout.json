@@ -7,7 +7,86 @@
         "x": 0,
         "y": 0
       },
-      "nodes": [],
+      "nodes": [
+        {
+          "location": {
+            "x": 730.0980381842254,
+            "y": 0
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "210eb6e9-1f5a-454f-92f3-5e84ad346753",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 618.3614971632345
+          },
+          "nodeIndex": "Customers",
+          "nodeLineageTag": "4966d8d8-5b49-42ca-b83f-ab4b7d4a533d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 406.01199555882192,
+            "y": 635.01065939653233
+          },
+          "nodeIndex": "Products",
+          "nodeLineageTag": "5f22bedd-7658-46af-9408-36f226a4e572",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 625.03238538620792,
+            "y": 444.01199555882192
+          },
+          "nodeIndex": "Returns",
+          "nodeLineageTag": "985761fe-6f66-4fb3-a373-78a26592fd3d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 324.08604262540348,
+            "y": 190.99866383771035
+          },
+          "nodeIndex": "Sales",
+          "nodeLineageTag": "4e923ebb-416b-4709-84a3-4af57b803dc5",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1116.4569169408192,
+            "y": 444.01199555882192
+          },
+          "nodeIndex": "Territories",
+          "nodeLineageTag": "4468d0f8-c747-4f4e-ab7b-c310e0bef0b2",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
       "name": "All tables",
       "zoomValue": 100,
       "pinKeyFieldsToTop": false,

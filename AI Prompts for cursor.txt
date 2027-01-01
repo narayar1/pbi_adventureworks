@@ -1,0 +1,345 @@
+Stage 1 – Verify the environment
+
+Use the pbi-pbip-mcp-operations skill.
+Perform an environment readiness check.
+
+Verify:
+1. The current workspace is F:\cursorpbi.
+2. AGENTS.md is available.
+3. All six Power BI skills are discoverable.
+4. The Power BI Modeling MCP server is connected.
+5. The Power BI Desktop instance and open PBIP project
+   can be accessed.
+6. The data folder exists and contains the expected files.
+7. Git repository status and existing changes.
+
+Do not modify the model or files.
+
+Report any missing configuration.
+
+-------------------------------------------
+
+Stage 2 – Inspect and profile source data
+Inspect every CSV and Excel file in:
+
+F:\cursorpbi\data\
+
+For each file:
+1. Identify file format and encoding.
+2. List sheets for csv files.
+3. Identify all columns.
+4. Infer data types.
+5. Show representative sample records.
+6. Calculate row counts.
+7. Identify nulls and duplicate records.
+8. Identify potential primary and foreign keys.
+9. Identify date columns and their ranges.
+
+Create a source data profiling report.
+
+Do not import data or modify the Power BI model yet.
+-----------------------------------------
+
+Stage 3 – Design the semantic model
+
+Use the pbi-semantic-model-builder skill.
+
+Based on the source profiling results,
+design a Power BI star schema.
+
+Identify:
+
+1. Fact tables.
+2. Dimension tables.
+3. Fact table grain.
+4. Primary keys.
+5. Foreign keys.
+6. Relationship cardinality.
+7. Filter direction.
+8. Date relationships.
+9. Required calculated columns, if any.
+
+For AdventureWorks, evaluate:
+
+- Sales
+- Returns
+- Calendar
+- Customers
+- Products
+- Product Categories
+- Product Subcategories
+- Territories
+
+Combine the yearly sales files into one logical
+Sales fact table if their schemas are compatible.
+
+Present the proposed schema and relationship diagram.
+
+Do not make model changes until the design is reviewed.
+--------------------------------------------------------------
+
+Stage 4 – Import data and create Power Query partitions
+
+Use the pbi-semantic-model-builder skill.
+
+Implement the approved semantic model design.
+
+Using Power BI Modeling MCP:
+
+1. Create Power Query M partitions for the source files.
+2. Import all required CSV and Excel data.
+3. Combine Sales 2015, Sales 2016 and Sales 2017.
+4. Apply correct data types.
+5. Rename tables and columns where appropriate.
+6. Create staging queries where necessary.
+7. Avoid loading unnecessary staging tables.
+8. Preserve existing model objects.
+
+Validate loaded row counts against source files.
+
+Do not delete or overwrite existing objects
+without my approval.
+
+Do not save the PBIP project yet.
+
+------------------------------------------------
+
+Stage 5 – Create relationships and configure the model
+
+Use the pbi-semantic-model-builder skill.
+
+Inspect the imported tables and create the
+approved star-schema relationships.
+
+Requirements:
+
+1. Dimension-to-fact relationships.
+2. One-to-many cardinality wherever appropriate.
+3. Single-direction filtering by default.
+4. Configure Calendar as the date dimension.
+5. Establish the active Calendar-to-Sales OrderDate
+   relationship.
+6. Configure other date relationships appropriately.
+7. Hide technical keys from report view where suitable.
+8. Organise tables and columns into logical groups.
+
+Validate all relationships and report any
+unmatched keys or ambiguous filter paths.
+
+Do not save the PBIP project yet.
+
+-----------------------------------------
+Stage 6 – Create DAX measures
+
+Use the pbi-dax-measures skill.
+
+Inspect existing measures and create any missing
+business measures.
+
+Create:
+
+SALES MEASURES
+- Total Orders
+- Sales Lines
+- Units Sold
+- Estimated Gross Sales
+- Average Order Value
+- Average Units per Order
+
+TIME INTELLIGENCE
+- Weekly Estimated Sales
+- Previous Year Sales
+- Sales YoY %
+- Monthly Estimated Sales
+
+PRODUCT MEASURES
+- Orders by Category
+- Orders by Subcategory
+- Estimated Sales by Product
+
+CUSTOMER MEASURES
+- Total Customers
+- Estimated Sales per Customer
+- Average Orders per Customer
+
+RETURNS MEASURES
+- Total Returns
+- Return Quantity
+
+For every measure:
+- Add description.
+- Configure format string.
+- Use appropriate DAX.
+- Avoid duplicate measures.
+- Validate filter behaviour.
+
+Remember that Estimated Gross Sales is based on
+quantity multiplied by product list price, not
+actual invoiced revenue.
+
+---------------------------------
+
+Stage 7 – Validate the semantic model
+
+Use the pbi-data-validation skill.
+
+Validate the complete semantic model.
+
+Check:
+
+1. Loaded row counts.
+2. Dimension key uniqueness.
+3. Fact foreign key coverage.
+4. Duplicate sales order lines.
+5. Relationship cardinality.
+6. Date table configuration.
+7. DAX measure calculations.
+8. Estimated gross sales.
+9. Total orders and units sold.
+10. Filter behaviour across dimensions.
+
+Compare the results with the source profiling
+benchmarks in README.md.
+
+Identify and explain any discrepancies.
+
+Do not change source data or measures simply
+to force the results to match.
+
+Provide a model validation report.
+
+---------------------------------------
+
+Stage 8 – Plan the report pages
+
+Use the pbi-report-planner skill.
+
+Inspect the validated semantic model.
+
+Design four report pages:
+
+1. Executive Sales Overview
+2. Product Performance
+3. Customer Analytics
+4. Returns Analysis
+
+For every page define:
+
+- Business questions
+- KPIs
+- Visual types
+- Dimensions and measures
+- Slicers
+- Drill-through requirements
+- Cross-filter interactions
+
+Prioritise business insights over decorative charts.
+
+Provide a detailed page-by-page wireframe.
+
+Do not create the visuals yet.
+
+--------------------------------------
+Stage 9 – Generate Power BI reports
+
+Use the following skills:
+
+- pbi-report-planner
+- pbi-visual-design
+- pbi-pbip-mcp-operations
+
+Implement the approved report design.
+
+PAGE 1: EXECUTIVE SALES OVERVIEW
+
+Create:
+- KPI cards for orders, units and estimated sales.
+- Weekly estimated sales line chart.
+- Orders by category bar chart.
+- Top countries by orders.
+- Sales by country.
+- Date and country slicers.
+
+PAGE 2: PRODUCT PERFORMANCE
+
+Create:
+- Orders by subcategory.
+- Sales by category.
+- Top 10 products.
+- Product colour analysis.
+- Category and subcategory matrix.
+
+PAGE 3: CUSTOMER ANALYTICS
+
+Create:
+- Top 10 customers by estimated sales.
+- Orders by occupation.
+- Sales by occupation.
+- Customer contribution analysis.
+- Customer segmentation where supported.
+
+PAGE 4: RETURNS ANALYSIS
+
+Create:
+- Total returned quantity.
+- Returns by category.
+- Returns by subcategory.
+- Returns by country.
+- Returns trend over time.
+
+DESIGN REQUIREMENTS
+
+- Professional corporate theme.
+- Consistent colours and typography.
+- Meaningful visual titles.
+- Appropriate currency and number formats.
+- Interactive slicers.
+- Useful tooltips.
+- Logical visual alignment.
+- No unnecessary visual clutter.
+
+Use the existing semantic model.
+Do not create duplicate tables or measures.
+
+Implement the report using supported MCP or PBIR
+operations. Inspect existing PBIR structures first.
+
+Do not save the project until I review it.
+
+--------------------------------------
+
+Stage 10 – Final report validation
+
+Use the pbi-data-validation,
+pbi-visual-design and pbi-pbip-mcp-operations skills.
+
+Perform a complete report review.
+
+Validate:
+
+1. All report pages exist.
+2. All visuals reference valid measures and columns.
+3. All measures return correct results.
+4. Top N visuals are sorted correctly.
+5. Weekly sales are chronologically sorted.
+6. Date slicers work correctly.
+7. Country and category slicers work correctly.
+8. Cross-filter interactions work as intended.
+9. No broken visuals or missing fields.
+10. No misleading business calculations.
+11. Report layout and readability.
+
+Provide a final report containing:
+- Pages created.
+- Visuals created.
+- Measures used.
+- Validation results.
+- Known limitations.
+- Files modified.
+
+Do not publish or deploy the report.
+
+Wait for my approval before any further changes.
+--------------------------------
+
+

@@ -1,0 +1,89 @@
+/// Date dimension covering 2015-01-01 to 2017-06-30, with Monday-start week attributes.
+table Calendar
+	lineageTag: 210eb6e9-1f5a-454f-92f3-5e84ad346753
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: yyyy-mm-dd
+		displayFolder: Dates
+		lineageTag: b0099870-e2ce-412a-803b-8076afaa963e
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		displayFolder: Calendar
+		lineageTag: a6bde22c-67e0-4e96-8478-8982081c1d08
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		displayFolder: Calendar
+		lineageTag: eb0efc7d-b1c6-4dcb-8ba0-a50f53fc48b8
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Calendar
+		lineageTag: 0b189752-88d5-4e1c-ad51-6efeb6aa5dde
+		summarizeBy: none
+		sourceColumn: Month Number
+
+	column Month
+		dataType: string
+		displayFolder: Calendar
+		lineageTag: 0168fd1a-821d-4e77-8754-e55b95bec9e8
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: Weeks
+		lineageTag: 1a5ab703-5d85-460a-a37c-e5350ec59021
+		summarizeBy: none
+		sourceColumn: Week Start
+
+	column 'Day of Week'
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Days
+		lineageTag: ea831347-6630-4678-acb1-f919eee6d7c4
+		summarizeBy: none
+		sourceColumn: Day of Week
+
+	column 'Day Name'
+		dataType: string
+		displayFolder: Days
+		lineageTag: 668c7600-0b98-4a92-b46c-4f136df79129
+		summarizeBy: none
+		sourceColumn: Day Name
+		sortByColumn: 'Day of Week'
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\AdventureWorks_Calendar.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}}, "en-US"),
+				    AddedYear = Table.AddColumn(Typed, "Year", each Date.Year([Date]), Int64.Type),
+				    AddedQuarter = Table.AddColumn(AddedYear, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    AddedMonthNumber = Table.AddColumn(AddedQuarter, "Month Number", each Date.Month([Date]), Int64.Type),
+				    AddedMonth = Table.AddColumn(AddedMonthNumber, "Month", each Date.ToText([Date], "MMM", "en-US"), type text),
+				    AddedWeekStart = Table.AddColumn(AddedMonth, "Week Start", each Date.StartOfWeek([Date], Day.Monday), type date),
+				    AddedDayOfWeek = Table.AddColumn(AddedWeekStart, "Day of Week", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
+				    AddedDayName = Table.AddColumn(AddedDayOfWeek, "Day Name", each Date.ToText([Date], "dddd", "en-US"), type text)
+				in
+				    AddedDayName
+

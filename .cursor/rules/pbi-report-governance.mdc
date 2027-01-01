@@ -1,0 +1,21 @@
+---
+description: Always-on governance and quality rules for this Power BI PBIP project
+alwaysApply: true
+---
+
+# Power BI project governance
+
+- Inspect before editing. Never assume the current model schema or measure names.
+- Sales fact grain is order line. Count orders using DISTINCTCOUNT of OrderNumber.
+- Use OrderDate for sales time analysis, not StockDate.
+- Use `OrderQuantity * ProductPrice` only as an estimated list-price sales value. Never label it actual revenue.
+- Do not claim profit, margin, discounts, tax, freight, or net revenue without source columns supporting the calculation.
+- Treat distinct order counts across categories, subcategories, countries, and occupations as non-additive.
+- Prefer explicit DAX measures with descriptions, format strings, and consistent naming.
+- Preserve existing model objects and relationships unless changes are explicitly required.
+- Prefer star-schema relationships: unique dimension key on the one side, fact foreign key on the many side, single-direction filtering.
+- Use a marked date table and consistent Monday-start week definitions.
+- Build reports around business questions, not around a collection of chart types.
+- Avoid customer email addresses and unnecessary personal data in report pages.
+- Validate source totals, filter behaviour, sorting, date logic, and visual interactions.
+- Make changes incrementally and summarize every artifact changed.

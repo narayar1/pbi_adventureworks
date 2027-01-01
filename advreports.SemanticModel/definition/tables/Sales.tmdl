@@ -1,0 +1,205 @@
+/// Sales fact table at order-line grain, combined from the 2015, 2016, and 2017 sales files.
+table Sales
+	lineageTag: 4e923ebb-416b-4709-84a3-4af57b803dc5
+
+	/// Number of distinct sales orders. Non-additive across category, country, and occupation because one order can span multiple values.
+	measure 'Total Orders' = DISTINCTCOUNT('Sales'[OrderNumber])
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: dc06c536-ec90-43ce-bd43-0cbf2d5760d9
+
+	/// Number of sales order lines. Sales grain is one row per order line.
+	measure 'Sales Lines' = COUNTROWS('Sales')
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 6aa08c50-c424-4b94-a4b6-08f9eebbee13
+
+	/// Total quantity of products sold.
+	measure 'Units Sold' = SUM('Sales'[OrderQuantity])
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 76602718-53bd-4fa1-9c7f-21633ec55466
+
+	/// List-price estimated gross sales: OrderQuantity times ProductPrice. This is not confirmed invoiced revenue. Currency is treated as source USD.
+	measure 'Estimated Gross Sales' = SUMX('Sales', 'Sales'[OrderQuantity] * RELATED('Products'[ProductPrice]))
+		formatString: $#,##0.00
+		displayFolder: Sales
+		lineageTag: 461a9657-c94a-46ef-84ca-adc817030309
+
+	/// Estimated gross sales divided by distinct orders.
+	measure 'Average Order Value' = DIVIDE([Estimated Gross Sales], [Total Orders])
+		formatString: $#,##0.00
+		displayFolder: Sales
+		lineageTag: eee776b4-5ddb-454e-a51b-a9babde106f1
+
+	/// Units sold divided by distinct orders.
+	measure 'Average Units per Order' = DIVIDE([Units Sold], [Total Orders])
+		formatString: #,##0.00
+		displayFolder: Sales
+		lineageTag: 86de18ba-4e5a-4541-9e79-e756aeea3c55
+
+	/// Number of distinct customers who placed at least one sales order.
+	measure Customers = DISTINCTCOUNT('Sales'[CustomerKey])
+		formatString: #,##0
+		displayFolder: Customer
+		lineageTag: 94d34dcd-6ce8-4742-8cd3-b439f2ae3420
+
+	/// Estimated gross sales divided by buying customers.
+	measure 'Estimated Sales per Customer' = DIVIDE([Estimated Gross Sales], [Customers])
+		formatString: $#,##0.00
+		displayFolder: Customer
+		lineageTag: ea6f06c8-d755-4ea1-9606-738e620f5f43
+
+	/// Estimated gross sales for the same period in the previous year, using OrderDate and the Calendar date table.
+	measure 'Estimated Sales Previous Year' = CALCULATE([Estimated Gross Sales], DATEADD('Calendar'[Date], -1, YEAR))
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: 5e4e0b5c-423d-43c5-9996-12d5617e2dc8
+
+	/// Percent change in estimated gross sales versus the same period last year.
+	measure 'Estimated Sales YoY %' = DIVIDE([Estimated Gross Sales] - [Estimated Sales Previous Year], [Estimated Sales Previous Year])
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: c3c42893-000b-4951-8a6c-f953434259d8
+
+	/// Estimated gross sales for each Monday-start week in context. Uses OrderDate and Calendar[Week Start]. This is list-price estimated sales, not invoiced revenue. Unfiltered total matches Estimated Gross Sales.
+	measure 'Weekly Estimated Sales' =
+			SUMX(
+			    VALUES('Calendar'[Week Start]),
+			    CALCULATE(
+			        [Estimated Gross Sales],
+			        ALLEXCEPT('Calendar', 'Calendar'[Week Start])
+			    )
+			)
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: 72026c78-3fd2-416b-b8be-68202eb073ff
+
+	/// Estimated gross sales for each calendar month in context. Uses OrderDate and the Calendar date table. This is list-price estimated sales, not invoiced revenue. Unfiltered total matches Estimated Gross Sales.
+	measure 'Monthly Estimated Sales' =
+			SUMX(
+			    SUMMARIZE('Calendar', 'Calendar'[Year], 'Calendar'[Month Number]),
+			    CALCULATE(
+			        [Estimated Gross Sales],
+			        ALLEXCEPT('Calendar', 'Calendar'[Year], 'Calendar'[Month Number])
+			    )
+			)
+		formatString: $#,##0.00
+		displayFolder: Time Intelligence
+		lineageTag: 50cc107a-caa9-467e-b1cb-8737ef2e22dd
+
+	/// Distinct orders divided by distinct buying customers.
+	measure 'Average Orders per Customer' = DIVIDE([Total Orders], [Customers])
+		formatString: #,##0.00
+		displayFolder: Customer
+		lineageTag: b812ae19-4b1d-4906-bfb8-9e715525c009
+
+	/// Distinct orders at category grain. Non-additive across categories because one order can contain products from multiple categories. When a product or subcategory is selected, returns the parent category order count. Other filters such as date, country, and occupation still apply.
+	measure 'Orders by Category' =
+			VAR CurrentCategories = VALUES('Products'[CategoryName])
+			RETURN
+			CALCULATE(
+			    [Total Orders],
+			    ALLEXCEPT('Products', 'Products'[CategoryName]),
+			    CurrentCategories
+			)
+		formatString: #,##0
+		displayFolder: Product
+		lineageTag: d82fa4fc-6a43-43ff-bc8d-069e885f1308
+
+	/// Distinct orders at subcategory grain. Non-additive across subcategories because one order can contain products from multiple subcategories. When a product is selected, returns the parent subcategory order count. Other filters such as date, country, and occupation still apply.
+	measure 'Orders by Subcategory' =
+			VAR CurrentCategories = VALUES('Products'[CategoryName])
+			VAR CurrentSubcategories = VALUES('Products'[SubcategoryName])
+			RETURN
+			CALCULATE(
+			    [Total Orders],
+			    ALLEXCEPT('Products', 'Products'[CategoryName], 'Products'[SubcategoryName]),
+			    CurrentCategories,
+			    CurrentSubcategories
+			)
+		formatString: #,##0
+		displayFolder: Product
+		lineageTag: bb42f2e9-726e-47ff-812c-40f839481352
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: Dates
+		lineageTag: 6b237253-2c82-47fa-a001-79dafe9a0624
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+	column StockDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: Dates
+		lineageTag: b3f9002e-c8c0-441d-9e92-0c37a1bf1806
+		summarizeBy: none
+		sourceColumn: StockDate
+
+	column OrderNumber
+		dataType: string
+		displayFolder: Order
+		lineageTag: 51e1d6b3-f79a-4484-bc74-3f53b6069e94
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: ce95389e-cd72-49f4-85ea-056d7fd4e587
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 03ad60db-361a-4615-b53e-42bb7ce8d765
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column TerritoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 11f5a03b-6d91-4b63-b800-f1a359ddd9c7
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+	column OrderLineItem
+		dataType: int64
+		formatString: 0
+		displayFolder: Order
+		lineageTag: f9542376-3304-400f-a7d3-16f99b1e7fcf
+		summarizeBy: none
+		sourceColumn: OrderLineItem
+
+	column OrderQuantity
+		dataType: int64
+		formatString: #,##0
+		displayFolder: Quantity
+		lineageTag: 201a2787-8868-47b4-8133-6527ddc75696
+		summarizeBy: sum
+		sourceColumn: OrderQuantity
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    LoadYear = (year as text) as table =>
+				        let
+				            Source = Csv.Document(File.Contents(DataFolder & "\AdventureWorks_Sales_" & year & ".csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				            Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+				        in
+				            Promoted,
+				    Combined = Table.Combine({LoadYear("2015"), LoadYear("2016"), LoadYear("2017")}),
+				    Typed = Table.TransformColumnTypes(Combined, {{"OrderDate", type date}, {"StockDate", type date}, {"OrderNumber", type text}, {"ProductKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"TerritoryKey", Int64.Type}, {"OrderLineItem", Int64.Type}, {"OrderQuantity", Int64.Type}}, "en-US")
+				in
+				    Typed
+

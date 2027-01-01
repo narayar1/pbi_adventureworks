@@ -1,0 +1,54 @@
+/// Returns fact table at return-line grain by date, territory, and product.
+table Returns
+	lineageTag: 985761fe-6f66-4fb3-a373-78a26592fd3d
+
+	/// Total quantity of products returned. Analysed by ReturnDate, product, and territory.
+	measure 'Total Returns' = SUM('Returns'[ReturnQuantity])
+		formatString: #,##0
+		displayFolder: Returns
+		lineageTag: f2ccfa27-0054-4754-b7bb-d21d8649c4c9
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		displayFolder: Dates
+		lineageTag: 55fd72ee-32b3-4b9b-9497-9834ad03fbac
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+	column TerritoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 1da87807-975f-43ed-88f7-cb921d0b0852
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 71a7cfbd-b264-48ca-aba3-5438c931648c
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column ReturnQuantity
+		dataType: int64
+		formatString: #,##0
+		displayFolder: Quantity
+		lineageTag: 9ead289f-3646-4c11-b387-1ca6fd251b31
+		summarizeBy: sum
+		sourceColumn: ReturnQuantity
+
+	partition Returns = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\AdventureWorks_Returns.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ReturnDate", type date}, {"TerritoryKey", Int64.Type}, {"ProductKey", Int64.Type}, {"ReturnQuantity", Int64.Type}}, "en-US")
+				in
+				    Typed
+

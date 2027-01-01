@@ -42,7 +42,7 @@ This gives you an instant rollback point before Cursor modifies your model.
 4. Prompt Cursor to Inspect the Excel Files & Build the Model
 
 In Cursor's Agent chat, run a prompt like this:
-"1. Use Python in the terminal to inspect all Excel files in F:\cursorpbi\data\, listing every sheet name, column header, sample rows, and inferred data types.
+"1. Use Python in the terminal to inspect all csv files in F:\cursorpbi\data\, listing every sheet name, column header, sample rows, and inferred data types.
 2. Connect to my open Power BI Desktop file via the Power BI Modeling MCP server.
 3. Create Power Query (M) partitions to import those Excel sheets from F:\cursorpbi\data\, build star-schema relationships between fact and dimension tables, and create core DAX measures (with format strings and descriptions).
 4. List the tables, relationships, and measures you created so I can review them."
@@ -55,3 +55,83 @@ In Cursor's Agent chat, run a prompt like this:
 If you hit any snag during setup, share:
 • Whether the MCP status indicator turns green in Cursor
 • What tables/sheets are inside your Excel files (so I can tailor the modeling prompt)
+
+
+total orders by sub category
+top orders by country
+total orders by category
+weekly revenue
+top customer 
+total orders by occuptation
+
+
+- Connect to my open Power BI Desktop file via the Power BI Modeling MCP server.
+- Create Power Query (M) partitions to import those Excel sheets from F:\cursorpbi\data\, build star-schema relationships between fact and dimension tables, and create core DAX measures (with format strings and descriptions).
+- List the tables, relationships, and measures you created so I can review them.
+
+
+I am connecting curor to mcp and want to generate model and Power BI REPORTS uing AI
+
+I have executed the following steps and created the model and imported data
+
+1. Create F:\cursorpbi\data\ and place your Excel files inside it.
+2. Open your blank .pbix in Power BI Desktop.
+3. Go to File > Options and settings > Options > Preview features, verify Power BI Project (.pbip) save option, Store semantic model using TMDL format, and Power BI enhanced report format (PBIR) are enabled (restart Desktop if you changed any).
+4. Go to File > Save As, choose Power BI Project files (*.pbip), and save it in F:\cursorpbi\.
+5. Leave Power BI Desktop open with that .pbip file loaded.
+
+2. Configure mcp.json (With Write Access Enabled)
+
+Open F:\cursorpbi in Cursor, open Cursor Settings > MCP (or edit C:\Users\<YourName>\.cursor\mcp.json), and add this configuration (without --readonly, so Cursor can create tables, relationships, and measures):
+json
+{
+  "mcpServers": {
+    "powerbi-modeling-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/powerbi-modeling-mcp@latest",
+        "--start"
+      ],
+      "env": {
+        "PBI_MODELING_MCP_ACCEPT_EULA": "true"
+      }
+    }
+  }
+}
+Use code with caution.
+(Note: Ensure Node.js 18+ is installed so npx can launch the server. Save mcp.json and confirm the status dot turns green in Cursor's MCP panel.)
+
+3. Initialize a Git Checkpoint
+
+In Cursor's terminal (`Ctrl+``), run:
+bash
+git init
+git add .
+git commit -m "Initial blank PBIP project and Excel data"
+Use code with caution.
+This gives you an instant rollback point before Cursor modifies your model.
+
+4. Prompt Cursor to Inspect the Excel Files & Build the Model
+
+In Cursor's Agent chat, run a prompt like this:
+"1. Use Python in the terminal to inspect all Excel files in F:\cursorpbi\data\, listing every sheet name, column header, sample rows, and inferred data types.
+2. Connect to my open Power BI Desktop file via the Power BI Modeling MCP server.
+3. Create Power Query (M) partitions to import those Excel sheets from F:\cursorpbi\data\, build star-schema relationships between fact and dimension tables, and create core DAX measures (with format strings and descriptions).
+4. List the tables, relationships, and measures you created so I can review them."
+
+
+I want to now create reports and graphs. Refer the excel file which i am using. Can you refer the data and help generate useful reports and insights.
+Some of the insignts could be related to
+
+total orders by sub category
+top orders by country
+total orders by category
+weekly revenue
+top customer 
+total orders by occuptation
+
+
+I want to create proper rules and skills files, can you help create skills files for generating the report. Recommend best practices and where the skills files should be stored, i dont necessarily want all skills in 1 skills.md file
+
+localhost://57846

@@ -1,0 +1,122 @@
+/// Product dimension enriched with subcategory and category names.
+table Products
+	lineageTag: 5f22bedd-7658-46af-9408-36f226a4e572
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: db9a5f26-2db6-43f6-ad7b-a56161dbb68c
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column ProductSubcategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 8c7dfaee-4c53-417d-a272-a72c5653e1d5
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+	column ProductSKU
+		dataType: string
+		displayFolder: Product
+		lineageTag: 0df801c7-c7b6-4b47-ab72-0dd1759d1528
+		summarizeBy: none
+		sourceColumn: ProductSKU
+
+	column ProductName
+		dataType: string
+		displayFolder: Product
+		lineageTag: 8d1c0b0c-b86a-424e-b9a5-aca27f5564ed
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	column ModelName
+		dataType: string
+		displayFolder: Product
+		lineageTag: d0e7433d-1793-4fee-84fb-98f6f807cf2c
+		summarizeBy: none
+		sourceColumn: ModelName
+
+	column ProductDescription
+		dataType: string
+		displayFolder: Product
+		lineageTag: 05337908-5ac4-46c9-989c-ee118344fca5
+		summarizeBy: none
+		sourceColumn: ProductDescription
+
+	column ProductColor
+		dataType: string
+		displayFolder: Attributes
+		lineageTag: 8d5e1947-cd62-47fe-9e95-5efb6b3c222d
+		summarizeBy: none
+		sourceColumn: ProductColor
+
+	column ProductSize
+		dataType: string
+		displayFolder: Attributes
+		lineageTag: 01ee71ff-6663-4853-b98a-e0e9431c9747
+		summarizeBy: none
+		sourceColumn: ProductSize
+
+	column ProductStyle
+		dataType: string
+		displayFolder: Attributes
+		lineageTag: ae140fac-37ec-4c8e-89c0-1e2d71b5a582
+		summarizeBy: none
+		sourceColumn: ProductStyle
+
+	column ProductCost
+		dataType: double
+		formatString: $#,##0.00
+		displayFolder: Pricing
+		lineageTag: 03711f62-9364-4899-bd4e-8b3d8b845a5f
+		summarizeBy: none
+		sourceColumn: ProductCost
+
+	column ProductPrice
+		dataType: double
+		formatString: $#,##0.00
+		displayFolder: Pricing
+		lineageTag: f78c836a-a4a3-4ec6-80da-1a2c44f335f2
+		summarizeBy: none
+		sourceColumn: ProductPrice
+
+	column SubcategoryName
+		dataType: string
+		displayFolder: Category
+		lineageTag: a32b021e-1775-4c96-9b23-897c49894ab1
+		summarizeBy: none
+		sourceColumn: SubcategoryName
+
+	column CategoryName
+		dataType: string
+		displayFolder: Category
+		lineageTag: 34a82949-7eb1-4436-a23a-c0fba6b67b0a
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    CategoriesSource = Csv.Document(File.Contents(DataFolder & "\AdventureWorks_Product_Categories.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    CategoriesPromoted = Table.PromoteHeaders(CategoriesSource, [PromoteAllScalars=true]),
+				    CategoriesTyped = Table.TransformColumnTypes(CategoriesPromoted, {{"ProductCategoryKey", Int64.Type}, {"CategoryName", type text}}, "en-US"),
+				    SubcatsSource = Csv.Document(File.Contents(DataFolder & "\AdventureWorks_Product_Subcategories.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    SubcatsPromoted = Table.PromoteHeaders(SubcatsSource, [PromoteAllScalars=true]),
+				    SubcatsTyped = Table.TransformColumnTypes(SubcatsPromoted, {{"ProductSubcategoryKey", Int64.Type}, {"SubcategoryName", type text}, {"ProductCategoryKey", Int64.Type}}, "en-US"),
+				    SubcatsJoined = Table.NestedJoin(SubcatsTyped, {"ProductCategoryKey"}, CategoriesTyped, {"ProductCategoryKey"}, "Category", JoinKind.LeftOuter),
+				    SubcatsExpanded = Table.ExpandTableColumn(SubcatsJoined, "Category", {"CategoryName"}, {"CategoryName"}),
+				    ProductsSource = Csv.Document(File.Contents(DataFolder & "\AdventureWorks_Products.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    ProductsPromoted = Table.PromoteHeaders(ProductsSource, [PromoteAllScalars=true]),
+				    ProductsTyped = Table.TransformColumnTypes(ProductsPromoted, {{"ProductKey", Int64.Type}, {"ProductSubcategoryKey", Int64.Type}, {"ProductSKU", type text}, {"ProductName", type text}, {"ModelName", type text}, {"ProductDescription", type text}, {"ProductColor", type text}, {"ProductSize", type text}, {"ProductStyle", type text}, {"ProductCost", type number}, {"ProductPrice", type number}}, "en-US"),
+				    ProductsJoined = Table.NestedJoin(ProductsTyped, {"ProductSubcategoryKey"}, SubcatsExpanded, {"ProductSubcategoryKey"}, "Subcat", JoinKind.LeftOuter),
+				    ProductsExpanded = Table.ExpandTableColumn(ProductsJoined, "Subcat", {"SubcategoryName", "CategoryName"}, {"SubcategoryName", "CategoryName"})
+				in
+				    ProductsExpanded
+

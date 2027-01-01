@@ -1,0 +1,30 @@
+relationship Sales_Calendar
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sales.OrderDate
+	toColumn: Calendar.Date
+
+relationship Sales_Customers
+	fromColumn: Sales.CustomerKey
+	toColumn: Customers.CustomerKey
+
+relationship Sales_Products
+	fromColumn: Sales.ProductKey
+	toColumn: Products.ProductKey
+
+relationship Sales_Territories
+	fromColumn: Sales.TerritoryKey
+	toColumn: Territories.SalesTerritoryKey
+
+relationship Returns_Calendar
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Returns.ReturnDate
+	toColumn: Calendar.Date
+
+relationship Returns_Products
+	fromColumn: Returns.ProductKey
+	toColumn: Products.ProductKey
+
+relationship Returns_Territories
+	fromColumn: Returns.TerritoryKey
+	toColumn: Territories.SalesTerritoryKey
+

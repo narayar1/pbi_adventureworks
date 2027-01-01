@@ -1,8 +1,141 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "fa40374d09632054ad8b",
-  "displayName": "Page 1",
+  "displayName": "Executive Sales Overview",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "p1kpiorders00000001",
+      "target": "p1title000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiorders00000001",
+      "target": "p1dateslicer0000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiorders00000001",
+      "target": "p1countryslicer0001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiorders00000001",
+      "target": "p1weeklysales000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiorders00000001",
+      "target": "p1orderscategory001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiorders00000001",
+      "target": "p1topcountries00001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiorders00000001",
+      "target": "p1salescountry00001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiunits000000001",
+      "target": "p1title000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiunits000000001",
+      "target": "p1dateslicer0000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiunits000000001",
+      "target": "p1countryslicer0001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiunits000000001",
+      "target": "p1weeklysales000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiunits000000001",
+      "target": "p1orderscategory001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiunits000000001",
+      "target": "p1topcountries00001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpiunits000000001",
+      "target": "p1salescountry00001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpisales000000001",
+      "target": "p1title000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpisales000000001",
+      "target": "p1dateslicer0000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpisales000000001",
+      "target": "p1countryslicer0001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpisales000000001",
+      "target": "p1weeklysales000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpisales000000001",
+      "target": "p1orderscategory001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpisales000000001",
+      "target": "p1topcountries00001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1kpisales000000001",
+      "target": "p1salescountry00001",
+      "type": "NoFilter"
+    }
+  ]
 }

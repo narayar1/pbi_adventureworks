@@ -1,0 +1,45 @@
+/// Sales territory dimension with region, country, and continent.
+table Territories
+	lineageTag: 4468d0f8-c747-4f4e-ab7b-c310e0bef0b2
+
+	column SalesTerritoryKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 757736ee-3e7c-408a-8f05-2d4b0a61e3c3
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+	column Region
+		dataType: string
+		displayFolder: Geography
+		lineageTag: be1ba48a-9b4f-4f91-b82f-8cb76327f749
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Country
+		dataType: string
+		displayFolder: Geography
+		lineageTag: 52e8975c-59bd-4c88-bef3-d782e80d417a
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Continent
+		dataType: string
+		displayFolder: Geography
+		lineageTag: a06cfd43-957a-4534-abd8-20f9321ef26b
+		summarizeBy: none
+		sourceColumn: Continent
+
+	partition Territories = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\AdventureWorks_Territories.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Continent", type text}}, "en-US")
+				in
+				    Typed
+
