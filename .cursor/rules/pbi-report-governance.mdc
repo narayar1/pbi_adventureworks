@@ -19,3 +19,43 @@ alwaysApply: true
 - Avoid customer email addresses and unnecessary personal data in report pages.
 - Validate source totals, filter behaviour, sorting, date logic, and visual interactions.
 - Make changes incrementally and summarize every artifact changed.
+
+
+## Power BI Development Tool Selection
+
+### 1. Semantic Model Development
+
+- Use Microsoft Power BI Modeling MCP for all supported semantic model operations.
+- This includes model inspection, table and column management, relationships, measures, and DAX query execution.
+- Prefer MCP operations over direct TMDL file modifications.
+- Use direct TMDL editing only when the required operation is not supported by MCP or when explicitly justified.
+- Validate DAX measures by executing queries against the connected semantic model wherever possible.
+
+### 2. Report Development
+
+- Use PBIR for report definition and authoring.
+- Use supported report-authoring MCP operations if available.
+- Otherwise, use direct PBIR file modifications.
+- Inspect the existing PBIR structure and version before making changes.
+- Follow existing report conventions and the applicable PBIR schema.
+- Validate report pages, visuals, field bindings, filters and formatting.
+
+### 3. Change Management and Safety
+
+- Inspect the existing PBIP project before modifying it.
+- Reuse existing tables, columns, relationships and measures wherever possible.
+- Never create duplicate objects without justification.
+- Preserve existing user-created work.
+- Do not overwrite or delete existing objects without approval.
+- Validate changes after implementation.
+- Do not automatically save, publish or deploy without user approval.
+- Use Git checkpoints before and after major development stages.
+
+### 4. Tool Selection Priority
+
+1. Power BI Modeling MCP for supported semantic model operations.
+2. Supported report-authoring MCP operations for report development.
+3. TMDL file editing for unsupported semantic model operations.
+4. PBIR file editing for unsupported report-authoring operations.
+
+Always inspect the available tools and their schemas before invoking them. Never invent MCP operations or arguments.
